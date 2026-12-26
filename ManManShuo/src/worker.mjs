@@ -4,6 +4,7 @@ import { clearSession, loginAllowed, matchesSecret, newSession, roleFor, setting
 import { archiveView, backupView, editorView, homeView, loginView, messageView, readView } from "./views.mjs";
 
 // Keep the Origin header for same-site login form submissions.
+
 const privateHeaders = {
     "Cache-Control": "private, no-store", "X-Content-Type-Options": "nosniff", "Referrer-Policy": "same-origin",
     "X-Robots-Tag": "noindex, nofollow",
