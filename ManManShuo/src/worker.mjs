@@ -4,7 +4,7 @@ import { clearSession, loginAllowed, matchesSecret, newSession, roleFor, setting
 import { archiveView, backupView, editorView, homeView, loginView, messageView, readView } from "./views.mjs";
 
 const privateHeaders = {
-    "Cache-Control": "private, no-store", "X-Content-Type-Options": "nosniff", "Referrer-Policy": "no-referrer",
+    "Cache-Control": "private, no-store", "X-Content-Type-Options": "nosniff", "Referrer-Policy": "same-origin",
     "X-Robots-Tag": "noindex, nofollow",
     "Content-Security-Policy": "default-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'"
 };
