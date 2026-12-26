@@ -11,8 +11,8 @@ binding = "ASSETS"
 
 [[d1_databases]]
 binding = "DB"
-database_name = "manmanshuo"
-database_id = "00000000-0000-0000-0000-000000000001"
+database_name = "manmanshuo-db"
+database_id = "c83a0d23-c382-45b7-afa8-be104f541fee"
 migrations_dir = "migrations"
 
 [[r2_buckets]]
