@@ -50,6 +50,28 @@ async function backup(request, env, pathname) {
     return idPattern.test(key) ? photoResponse(key, env) : json({ message: "照片找不到了。" }, 404);
 }
 
+async function polish(request, env) {
+    if (typeof env.DEEPSEEK_API_KEY !== "string" || !env.DEEPSEEK_API_KEY.trim())
+        return json({ message: "AI 整理还没有配置好，请联系管理员。" }, 503);
+    let payload;
+    try { payload = await request.json(); } catch { return json({ message: "请重新提交要整理的文字。" }, 400); }
+    const body = typeof payload?.body === "string" ? payload.body : "";
+    if (!body.trim()) return json({ message: "请先输入一些文字，再请 AI 整理。" }, 400);
+    if (body.length > 20000) return json({ message: "文字太长了，请分段整理。" }, 400);
+    const response = await fetch("https://api.deepseek.com/chat/completions", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Authorization: "Bearer " + env.DEEPSEEK_API_KEY },
+        body: JSON.stringify({ model: "deepseek-chat", temperature: 0.3, messages: [
+            { role: "system", content: "你是家庭回忆录编辑。请在保留原意、人物、时间和事实的前提下，整理段落并润色表达。不要编造原文没有的信息，不要删掉重要细节，保留真诚自然的口吻。只返回整理后的正文，不要解释过程。" },
+            { role: "user", content: body }
+        ] })
+    });
+    if (!response.ok) return json({ message: "AI 暂时没有回应，请稍后再试。" }, 502);
+    const result = await response.json();
+    const text = result?.choices?.[0]?.message?.content;
+    return typeof text === "string" && text.trim() ? json({ text: text.trim() }) : json({ message: "AI 没有返回整理结果。" }, 502);
+}
+
 async function save(request, env) {
     const wantsJson = request.headers.get("Accept")?.includes("application/json");
     const declaredSize = Number(request.headers.get("Content-Length"));
@@ -193,6 +215,8 @@ async function route(request, env) {
         return problem(503, "回忆录还没有设置好", "请联系为您开通网站的家人。");
     if (request.method === "POST" && request.headers.get("Origin") !== url.origin)
         return json({ message: "请重新打开网站后再提交。" }, 403);
+    if (path === "/api/polish" && request.method === "POST")
+        return roleFor(request, env).then(role => role === "author" ? polish(request, env) : denied(role));
     if (request.method === "GET" && (path === "/api/backup" || path.startsWith("/api/backup/photo/")))
         return backup(request, env, path);
     if (path === "/login" && request.method === "GET") return html(loginView());

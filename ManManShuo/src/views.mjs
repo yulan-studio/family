@@ -101,6 +101,8 @@ ${error ? '<p class="error" role="alert">' + e(error) + "</p>" : ""}
 <label for="body">想记下的话</label><textarea id="body" name="body" rows="8" maxlength="20000" placeholder="从您想说的地方开始……">
 ${e(row.body)}</textarea>
 <div class="voice-tools"><button id="voice-start" class="button secondary" type="button"${disabled}>🎙️ 开始语音输入</button><button id="voice-stop" class="button secondary" type="button" disabled>停止</button><span id="voice-status" class="meta" role="status">也可以使用手机键盘自带的麦克风听写。</span></div>
+<div class="ai-tools"><button id="polish-start" class="button secondary" type="button"${disabled}>✨ AI 整理和润色</button><span id="polish-status" class="meta" role="status">不会自动替换原文。</span></div>
+<div id="polish-preview" class="polish-preview" hidden><h2>AI 整理结果</h2><p id="polish-text"></p><button id="polish-apply" class="button secondary" type="button">采用这个结果</button><button id="polish-dismiss" class="button quiet" type="button">保留原文</button></div>
 <div class="save-line"><button class="button primary" name="operation" value="save"${disabled}>保存</button>
 <p id="save-status" role="status">${e(message || (row.version ? "已打开上次保存的回忆。" : "开始写后会自动保存。"))}</p></div>
 <details${row.photo_key || error ? " open" : ""}><summary>加标题、日期或照片</summary><div class="details-fields">

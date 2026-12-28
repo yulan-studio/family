@@ -128,6 +128,10 @@ input:not([type=hidden]), select, textarea {
 textarea { resize: vertical; min-height: 12rem; line-height: 1.8; font-size: 1.25rem; }
 .save-line { margin-top: 1rem; }
 .voice-tools { display: flex; align-items: center; gap: .65rem; flex-wrap: wrap; margin-top: .7rem; }
+.ai-tools, .polish-preview { margin-top: .8rem; }
+.ai-tools { display: flex; align-items: center; gap: .65rem; flex-wrap: wrap; }
+.polish-preview { padding: 1rem; border: 1px solid var(--border); border-radius: .55rem; background: #fffefa; }
+.polish-preview p { white-space: pre-wrap; line-height: 1.8; }
 #save-status { color: var(--muted); }
 details, .sharing { border-top: 1px solid var(--border); margin-top: 1.35rem; padding-top: 1rem; }
 summary { display: list-item; cursor: pointer; min-height: 44px; }
