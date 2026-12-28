@@ -8,6 +8,7 @@
 
 安装 Node.js 24 或更新版本。PowerShell 中进入项目文件夹，复制一份设置模板：
 
+
 ```powershell
 Copy-Item .env.example .dev.vars
 notepad .dev.vars
