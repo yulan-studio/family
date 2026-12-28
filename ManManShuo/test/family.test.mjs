@@ -10,6 +10,16 @@ import { restore } from "../tools/archive.mjs";
 import { listen } from "../tools/local.mjs";
 import { zip } from "../public/zip.mjs";
 
+import { settingsReady } from "../src/auth.mjs";
+
+test("author and family passwords require four characters and must differ", () => {
+    const ready = (AUTHOR_PASSWORD, FAMILY_PASSWORD) => settingsReady({ AUTHOR_PASSWORD, FAMILY_PASSWORD });
+    assert.ok(ready("0123", "4567"));
+    assert.ok(!ready("123", "4567"));
+    assert.ok(!ready("0123", "456 "));
+    assert.ok(!ready("0123", "0123"));
+});
+
 const env = {
     AUTHOR_PASSWORD: "local-test-author-password-only",
     FAMILY_PASSWORD: "local-test-family-password-only",

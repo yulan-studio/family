@@ -65,7 +65,7 @@ export async function createLocal(dataPath, variables) {
 }
 
 export async function listen(data, port, variables) {
-    if (!settingsReady(variables)) throw Error("请填写两组不同的密码，每组至少 14 字符。");
+    if (!settingsReady(variables)) throw Error("请填写两组不同的密码，每组至少 4 字符。");
     const publicOrigin = variables.SITE_ORIGIN ? new URL(variables.SITE_ORIGIN) : null;
     if (publicOrigin && (publicOrigin.protocol !== "https:" || publicOrigin.pathname !== "/" ||
         publicOrigin.username || publicOrigin.password || publicOrigin.search || publicOrigin.hash))

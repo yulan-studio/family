@@ -5,8 +5,8 @@ const lifetime = 21 * 86400;
 export const seconds = () => Math.floor(Date.now() / 1000);
 
 export function settingsReady(env) {
-    return typeof env.AUTHOR_PASSWORD === "string" && env.AUTHOR_PASSWORD.trim().length >= 14
-        && typeof env.FAMILY_PASSWORD === "string" && env.FAMILY_PASSWORD.trim().length >= 14
+    return typeof env.AUTHOR_PASSWORD === "string" && env.AUTHOR_PASSWORD.trim().length >= 4
+        && typeof env.FAMILY_PASSWORD === "string" && env.FAMILY_PASSWORD.trim().length >= 4
         && env.AUTHOR_PASSWORD !== env.FAMILY_PASSWORD;
 }
 

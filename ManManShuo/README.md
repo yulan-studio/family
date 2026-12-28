@@ -13,7 +13,7 @@ Copy-Item .env.example .dev.vars
 notepad .dev.vars
 ```
 
-填写 `AUTHOR_PASSWORD`、`FAMILY_PASSWORD`，各至少 14 字符且彼此不同。若要测试自动备份，再设置一串独立的、随机生成的至少 32 字符的 `BACKUP_TOKEN`。不要提交 `.dev.vars`。直接在本机运行独立版，无需 npm 安装：
+填写 `AUTHOR_PASSWORD`、`FAMILY_PASSWORD`，各至少 4 字符且彼此不同。若要测试自动备份，再设置一串独立的、随机生成的至少 32 字符的 `BACKUP_TOKEN`。不要提交 `.dev.vars`。直接在本机运行独立版，无需 npm 安装：
 
 ```powershell
 node --env-file=.dev.vars tools/local.mjs
@@ -50,7 +50,7 @@ npx wrangler secret put FAMILY_PASSWORD
 npx wrangler secret put BACKUP_TOKEN
 ```
 
-每条 secret 命令会交互式接收值。两组密码设置好后站点才接受登录。令牌只用于读取备份接口，至少 32 字符且要和两组密码不同。网站使用 21 天登录会话，可退出。更换密码后若要立即撤销已有的登录会话，可以在 D1 控制台运行 `DELETE FROM sessions;`。
+每条 secret 命令会交互式接收值。两组密码必须不同，每组至少 4 个字符。公网使用时建议设置更长的密码。令牌只用于读取备份接口，至少 32 字符且要和两组密码不同。网站使用 21 天登录会话，可退出。更换密码后若要立即撤销已有的登录会话，可以在 D1 控制台运行 `DELETE FROM sessions;`。
 
 ## 备份和恢复
 
