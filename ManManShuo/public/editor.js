@@ -33,7 +33,12 @@
             }
         };
         recognition.onerror = event => { voiceStatus.textContent = event.error === "not-allowed" ? "麦克风权限被拒绝，请在浏览器设置中允许麦克风。" : "语音识别暂时不可用，也可以使用手机键盘麦克风。"; };
-        recognition.onend = () => { voiceStart.disabled = false; voiceStop.disabled = true; if (voiceStatus.textContent === "正在听，请说话……") voiceStatus.textContent = "语音输入已停止。"; };
+        recognition.onend = () => {
+            voiceStart.disabled = false;
+            voiceStop.disabled = true;
+            if (voiceStatus.textContent === "正在听，请说话……")
+                voiceStatus.textContent = "语音输入已结束，请重新点击“开始语音输入”继续。已经输入的内容已保留。";
+        };
         voiceStart.addEventListener("click", () => { try { recognition.start(); } catch {} });
         voiceStop.addEventListener("click", () => recognition.stop());
     } else if (voiceStart) {
