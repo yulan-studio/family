@@ -22,19 +22,15 @@
         recognition.lang = "zh-CN";
         recognition.continuous = true;
         recognition.interimResults = true;
-        let baseText = "";
-        let finalText = "";
-        recognition.onstart = () => { baseText = body.value; finalText = ""; voiceStart.disabled = true; voiceStop.disabled = false; voiceStatus.textContent = "正在听，请说话……"; };
+        recognition.onstart = () => { voiceStart.disabled = true; voiceStop.disabled = false; voiceStatus.textContent = "正在听，请说话……"; };
         recognition.onresult = event => {
-            let interim = "";
             for (let index = event.resultIndex; index < event.results.length; index++) {
                 const text = event.results[index][0].transcript;
-                if (event.results[index].isFinal) finalText += text;
-                else interim += text;
+                if (event.results[index].isFinal) {
+                    body.value += (body.value && !/[\s\n]$/.test(body.value) ? " " : "") + text;
+                    body.dispatchEvent(new Event("input", { bubbles: true }));
+                }
             }
-            body.value = baseText + finalText + interim;
-            finalText = "";
-            body.dispatchEvent(new Event("input", { bubbles: true }));
         };
         recognition.onerror = event => { voiceStatus.textContent = event.error === "not-allowed" ? "麦克风权限被拒绝，请在浏览器设置中允许麦克风。" : "语音识别暂时不可用，也可以使用手机键盘麦克风。"; };
         recognition.onend = () => { voiceStart.disabled = false; voiceStop.disabled = true; if (voiceStatus.textContent === "正在听，请说话……") voiceStatus.textContent = "语音输入已停止。"; };
@@ -52,8 +48,6 @@
 
     function schedule() {
         clearTimeout(timer);
-        if (manual || blocked || pending || revision === savedRevision) return;
-        timer = setTimeout(() => void save("autosave"), 900);
     }
 
     async function save(operation) {
@@ -121,7 +115,7 @@
         }
         revision++;
         if (!blocked) {
-            report("正在等待保存……");
+            report("有未保存的修改，请点“保存”。");
             schedule();
         }
     });
