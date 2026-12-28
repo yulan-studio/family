@@ -3,12 +3,47 @@
     const status = document.querySelector("#save-status");
     const version = form.elements.version;
     const picture = form.elements.picture;
+    const body = form.elements.body;
+    const voiceStart = document.querySelector("#voice-start");
+    const voiceStop = document.querySelector("#voice-stop");
+    const voiceStatus = document.querySelector("#voice-status");
     let revision = 0;
     let savedRevision = 0;
     let timer;
     let pending = null;
     let manual = false;
     let blocked = false;
+
+    // Use the browser's speech recognition when available. No audio is uploaded.
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    let recognition;
+    if (voiceStart && SpeechRecognition) {
+        recognition = new SpeechRecognition();
+        recognition.lang = "zh-CN";
+        recognition.continuous = true;
+        recognition.interimResults = true;
+        let baseText = "";
+        let finalText = "";
+        recognition.onstart = () => { baseText = body.value; finalText = ""; voiceStart.disabled = true; voiceStop.disabled = false; voiceStatus.textContent = "正在听，请说话……"; };
+        recognition.onresult = event => {
+            let interim = "";
+            for (let index = event.resultIndex; index < event.results.length; index++) {
+                const text = event.results[index][0].transcript;
+                if (event.results[index].isFinal) finalText += text;
+                else interim += text;
+            }
+            body.value = baseText + finalText + interim;
+            finalText = "";
+            body.dispatchEvent(new Event("input", { bubbles: true }));
+        };
+        recognition.onerror = event => { voiceStatus.textContent = event.error === "not-allowed" ? "麦克风权限被拒绝，请在浏览器设置中允许麦克风。" : "语音识别暂时不可用，也可以使用手机键盘麦克风。"; };
+        recognition.onend = () => { voiceStart.disabled = false; voiceStop.disabled = true; if (voiceStatus.textContent === "正在听，请说话……") voiceStatus.textContent = "语音输入已停止。"; };
+        voiceStart.addEventListener("click", () => { try { recognition.start(); } catch {} });
+        voiceStop.addEventListener("click", () => recognition.stop());
+    } else if (voiceStart) {
+        voiceStart.disabled = true;
+        voiceStatus.textContent = "此浏览器不支持网页语音识别，请使用手机键盘自带的麦克风听写。";
+    }
 
     function report(message, error = false) {
         status.textContent = message;

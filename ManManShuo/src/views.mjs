@@ -100,6 +100,7 @@ export function editorView(row, message = "", error = "", blocked = false) {
 ${error ? '<p class="error" role="alert">' + e(error) + "</p>" : ""}
 <label for="body">想记下的话</label><textarea id="body" name="body" rows="8" maxlength="20000" placeholder="从您想说的地方开始……">
 ${e(row.body)}</textarea>
+<div class="voice-tools"><button id="voice-start" class="button secondary" type="button"${disabled}>🎙️ 开始语音输入</button><button id="voice-stop" class="button secondary" type="button" disabled>停止</button><span id="voice-status" class="meta" role="status">也可以使用手机键盘自带的麦克风听写。</span></div>
 <div class="save-line"><button class="button primary" name="operation" value="save"${disabled}>保存</button>
 <p id="save-status" role="status">${e(message || (row.version ? "已打开上次保存的回忆。" : "开始写后会自动保存。"))}</p></div>
 <details${row.photo_key || error ? " open" : ""}><summary>加标题、日期或照片</summary><div class="details-fields">
